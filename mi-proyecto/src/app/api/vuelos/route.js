@@ -1,50 +1,39 @@
-import { esquemaRespuestaVuelo, esquemaListaVuelos } from "@/app/esquemaRegistro/esquemaVuelos";
+import { NextResponse } from "next/server";
+import { vuelos } from "@/lib/vuelos/data";
+import { esquemaListaVuelos } from "@/app/esquemaRegistro/esquemaVuelos";
 
-const BASE = import.meta.env.local.VITE_API_URL;
-
-function validacionVuelos(json){
-    const resultado = esquemaListaVuelos.safeParse(json);
-    if(!resultado.success){
-        console.error(resultado.error);
-        throw new Error(
-            "La API ha devuelto vuelos con datos incorrectos)"
+export async function GET(request) {
+    const validacion = esquemaListaVuelos.safeParse(vuelos);
+    if (!validacion.success) {
+        console.error(validacion.error);
+        return NextResponse.json(
+            { error: "Los datos de vuelos tienen un formato incorrecto" },
+            { status: 500 }
         );
     }
 
-    return resultado.data;
-}
+    const {searchParams} = request.nextUrl;
+    const origen= searchParams.get("origen")?.toLowerCase() || "";
+    const destino= searchParams.get("destino")?.toLowerCase() || "";
+    const ida = searchParams.get("ida") || "";
+    const vuelta = searchParams.get("vuelta") || "";
+    const numViajeros = searchParams.get("numViajeros");
 
-function validacionVuelo(json){
-    const resultado = esquemaRespuestaVuelo.safeParse(json);
-    if(!resultado.success){
-        console.error(resultado.error);
-        throw new Error(
-            "La API ha devuelto el vuelo con datos incorrectos)"
+    const vuelosFiltrados = validacion.data.filter((vuelo)=>{
+        const coincideOrigen = !origen || vuelo.origen.toLowerCase().includes(origen);
+        const coincideDestino = !destino || vuelo.destino.toLowerCase().includes(destino);
+        const coincideIda = !ida || vuelo.ida === ida;
+        const coincideVuelta = !vuelta || vuelo.vuelta === vuelta;
+        const coincideViajeros = !numViajeros || Number(numViajeros) < Number(vuelo.plazas);
+
+        return (
+            coincideOrigen &&
+            coincideDestino &&
+            coincideIda &&
+            coincideVuelta &&
+            coincideViajeros
         );
-    }
+    });
 
-    return resultado.data;
+    return NextResponse.json(vuelosFiltrados);
 }
-
-
-export async function obtenerVuelos() {
-
-    const r = await fetch(`${BASE}/vuelos`);
-    if (!r.ok) {
-        throw new Error(`Error HTTP: ${r.status}`);
-    }
-    const json = await r.json();
-    return validacionVuelos(json);
-}
-
-
-export async function obtenerVuelo(id) {
-
-    const r = await fetch(`${BASE}/peliculas/${id}`);
-    if (!r.ok) {
-        throw new Error(`Error HTTP: ${r.status}`);
-    }
-    const json = await r.json();
-    return validacionVuelo(json);
-}
-

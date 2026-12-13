@@ -1,26 +1,29 @@
 "use client";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import {useMutation,useQueryClient} from "@tanstack/react-query";
+//import {useMutation,useQueryClient} from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
 
 import Origen from "./apartadosFormularioVuelos/origen";
 import Destino from "./apartadosFormularioVuelos/destino";
 import Ida from "./apartadosFormularioVuelos/ida";
 import Vuelta from "./apartadosFormularioVuelos/vuelta";
-import { esquemaVuelos } from "../esquemaRegistro/esquemaVuelo";
+import NumViajeros from "./apartadosFormularioVuelos/numViajeros";
+import { esquemaVuelo } from "../esquemaRegistro/esquemaVuelo";
 
-//import { buscarVuelo} from "../api/vuelos/route";
+import Boton from "./boton";
+
+//import { obtenerVuelos} from "../api/vuelos/route";
 
 export default function FormularioVuelos(){
-    
+    const router = useRouter();
+
     const {
         register,
         handleSubmit,
-        watch,
-        reset,
         formState: {errors}
     } = useForm({
-        resolver: zodResolver(esquemaVuelos),
+        resolver: zodResolver(esquemaVuelo),
         defaultValues: {
             origen: "",
             destino: "",
@@ -30,20 +33,16 @@ export default function FormularioVuelos(){
         }
     });
 
-    const queryClient = useQueryClient();
-    const mutacion = useMutation({
-
-        mutationFn: obtenerVuelo,
-        onSuccess: () => {
-            reset();
-            queryClient.invalidateQueries({
-                queryKey: ["vuelos"]
-            });
-        }
-    });
-
     function onSubmit(data) {
-        mutacion.mutate(data);
+        const params = new URLSearchParams();
+
+        if (data.origen) params.set("origen", data.origen);
+        if (data.destino) params.set("destino", data.destino);
+        if (data.ida) params.set("ida", data.ida);
+        if (data.vuelta) params.set("vuelta", data.vuelta);
+        if (data.numViajeros) params.set("numViajeros", String(data.numViajeros));
+
+        router.push(`/vuelos?${params.toString()}`);
     }
 
     return (
@@ -56,23 +55,9 @@ export default function FormularioVuelos(){
                 <Destino register={register} errors={errors}></Destino>
                 <Ida register={register} errors={errors}></Ida>
                 <Vuelta register={register} errors={errors}></Vuelta>
-                <numViajeros register={register} errors={errors}></numViajeros>
+                <NumViajeros register={register} errors={errors}></NumViajeros>
 
-                <button type="submit" disabled={mutacion.isPending}>
-                    {mutacion.isPending ? "Buscando..." : "BUSCANDO VUELO"}
-                </button>
-
-                {mutacion.isError && (
-                    <p role="alert" className="error">
-                        {mutacion.error.message}
-                    </p>
-                )}
-
-                {mutacion.isSuccess && (
-                    <p role="status" className="ok">
-                        Vuelos buscados correctamente.
-                    </p>
-                )}
+                <Boton type="submit" texto="BUSCAR VUELO" />
             </form>
         </section>
 
