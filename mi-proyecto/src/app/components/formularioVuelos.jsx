@@ -7,7 +7,7 @@ import Origen from "./apartadosFormularioVuelos/origen";
 import Destino from "./apartadosFormularioVuelos/destino";
 import Ida from "./apartadosFormularioVuelos/ida";
 import Vuelta from "./apartadosFormularioVuelos/vuelta";
-import { esquemaVuelos } from "../esquemaRegistro/esquemaVuelos";
+import { esquemaVuelos } from "../esquemaRegistro/esquemaVuelo";
 
 //import { buscarVuelo} from "../api/vuelos/route";
 
