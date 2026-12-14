@@ -2,12 +2,12 @@ export default function NumCuenta({ register, errors }) {
 
     return (
         <>
-            <label htmlFor="numCuenta"> Numero de Cuenta </label>
+            <label htmlFor="numCuenta"> Número de Cuenta </label>
 
             <input
                 id="numCuenta"
                 type="numerical"
-                placeholder="¿Cuántos viajan?"
+                placeholder="¿Cuál es tu número de cuenta?"
                 min={1}
                 {...register("numCuenta")}
                 aria-invalid={!!errors.numCuenta}

@@ -12,6 +12,9 @@ export const esquemaCompraVuelo = z.object({
         .min(9, "Falta caracteres")
         .max(9, "Sobran caracteres"),
     
+    email:z.string()
+        .min(1, "El email es obligatorio"),
+    
     numeroCuenta:z.number({
         error: "Introduce un número de cuenta válido"
     })
