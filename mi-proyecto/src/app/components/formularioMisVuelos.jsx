@@ -11,7 +11,7 @@ import { esquemaMisVuelos } from "../esquemaRegistro/esquemaMisVuelos";
 import Boton from "./boton";
 
 
-export default function FFormularioBuscarMisVuelos(){
+export default function FormularioBuscarMisVuelos(){
     const router = useRouter();
 
     const {

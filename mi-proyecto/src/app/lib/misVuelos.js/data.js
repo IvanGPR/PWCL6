@@ -1,5 +1,3 @@
-import NumCuenta from "@/app/components/apartadosFormularioCompra/numeroCuenta";
-
 // Ejemplo de estructura en src/lib/misVuelos.js (o dentro de data.js)
 export const misVuelos = [
     {

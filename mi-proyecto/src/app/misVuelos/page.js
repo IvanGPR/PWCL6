@@ -1,4 +1,4 @@
-import FormularioBuscarMisVuelos from "../components/formularioBuscarMisVuelos";
+import FormularioBuscarMisVuelos from "../components/formularioMisVuelos";
 
 export const metadata = { title: "Mis Vuelos" };
 

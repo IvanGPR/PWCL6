@@ -5,7 +5,7 @@ export default async function DetalleVueloPage({ params }) {
 
     const { id } = await params;
 
-    const res = await fetch(`http://localhost:3000/api/vuelos/${id}`, {
+    const res = await fetch(`http://localhost:300/api/vuelos/${id}`, {
         cache: "no-store",
     });
 

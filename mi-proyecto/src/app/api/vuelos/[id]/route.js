@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { vuelos } from "@/lib/vuelos/data";
+import { vuelos } from "@/app/lib/vuelos/data";
 import { esquemaRespuestaVuelo } from "@/app/esquemaRegistro/esquemaVuelos";
 
 export async function GET(request, { params }) {

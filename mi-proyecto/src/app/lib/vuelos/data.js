@@ -9,7 +9,7 @@ export const vuelos = [
         vuelta: "2026-12-27",
         horaSalidaVuelta: "19:10",
         horaLlegadaVuelta: "21:15",
-        plazas: 12,
+        numViajeros: 12,
         conMaleta: true,
         precio: 145
     },
@@ -23,7 +23,7 @@ export const vuelos = [
         vuelta: "2026-12-27",
         horaSalidaVuelta: "11:40",
         horaLlegadaVuelta: "13:45",
-        plazas: 2,
+        numViajeros: 2,
         conMaleta: false,
         precio: 89
     },
@@ -37,7 +37,7 @@ export const vuelos = [
         vuelta: "2026-12-29",
         horaSalidaVuelta: "16:30",
         horaLlegadaVuelta: "18:20",
-        plazas: 8,
+        numViajeros: 8,
         conMaleta: true,
         precio: 120
     },
@@ -51,7 +51,7 @@ export const vuelos = [
         vuelta: "",
         horaSalidaVuelta: "",
         horaLlegadaVuelta: "",
-        plazas: 5,
+        numViajeros: 5,
         conMaleta: false,
         precio: 54
     },
@@ -65,7 +65,7 @@ export const vuelos = [
         vuelta: "2026-12-24",
         horaSalidaVuelta: "20:00",
         horaLlegadaVuelta: "21:00",
-        plazas: 20,
+        numViajeros: 20,
         conMaleta: true,
         precio: 95
     },
@@ -79,7 +79,7 @@ export const vuelos = [
         vuelta: "2027-01-02",
         horaSalidaVuelta: "17:10",
         horaLlegadaVuelta: "19:40",
-        plazas: 1,
+        numViajeros: 1,
         conMaleta: false,
         precio: 78
     }
