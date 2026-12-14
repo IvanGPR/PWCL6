@@ -1,54 +1,55 @@
-import Link from "next/link";
-import FormularioVuelos from "../components/formularioVuelos";
-import Boton from "../components/boton";
+import { notFound } from "next/navigation";
+import FormularioCompra from "../../components/formularioCompra";
 
-export const metadata = { title: "Comprando Vuelo" };
+export default async function DetalleVueloPage({ params }) {
 
-export default async function Vuelo({ searchParams }) {
-    const filtros = await searchParams;
-    const query = new URLSearchParams(filtros).toString();
+    const { id } = await params;
 
-    const res = await fetch(`http://localhost:3000/api/vuelos?${query}`, {
+    const res = await fetch(`http://localhost:3000/api/vuelos/${id}`, {
         cache: "no-store",
     });
-    const vuelos = await res.json();
+
+    if (!res.ok) {
+        notFound();
+    }
+
+    const vuelo = await res.json();
 
     return (
         <main>
-            <h1>Vuelos disponibles</h1>
-            <FormularioVuelos />
+            <h1>Reserva del vuelo {vuelo.numeroVuelo}</h1>
 
-            <section>
-                {vuelos.length === 0 ? (
-                    <p>No se encontraron vuelos con esos criterios.</p>
-                ) : (
-                    vuelos.map((vuelo) => (
-                        <article key={vuelo.id}>
-                            <h2>
-                                Vuelo {vuelo.numeroVuelo}: {vuelo.origen} → {vuelo.destino}
-                            </h2>
+            <section className="resumen-vuelo">
+                <h2>
+                    {vuelo.origen} → {vuelo.destino}
+                </h2>
 
-                            <p>
-                                <strong>Ida ({vuelo.ida}):</strong> {vuelo.horaSalidaIda} - {vuelo.horaLlegadaIda}
-                            </p>
+                <p>
+                    <strong>Ida ({vuelo.ida}):</strong> {vuelo.horaSalidaIda} - {vuelo.horaLlegadaIda}
+                </p>
 
-                            {vuelo.vuelta && (
-                                <p>
-                                    <strong>Vuelta ({vuelo.vuelta}):</strong> {vuelo.horaSalidaVuelta} - {vuelo.horaLlegadaVuelta}
-                                </p>
-                            )}
-
-                            <p>
-                                <strong>Equipaje:</strong> {vuelo.conMaleta ? "Incluye maleta" : "Solo equipaje de mano"} |{" "}
-                                <strong>Precio:</strong> {vuelo.precio}€
-                            </p>
-
-                            <Link href={`/vuelos/${vuelo.numeroVuelo}`}>
-                                <Boton texto="COMPRAR VUELO" />
-                            </Link>
-                        </article>
-                    ))
+                {vuelo.vuelta && (
+                    <p>
+                        <strong>Vuelta ({vuelo.vuelta}):</strong> {vuelo.horaSalidaVuelta} - {vuelo.horaLlegadaVuelta}
+                    </p>
                 )}
+
+                <p>
+                    <strong>Equipaje:</strong> {vuelo.conMaleta ? "Incluye maleta facturada" : "Solo equipaje de mano"}
+                </p>
+                <p>
+                    <strong>Plazas disponibles:</strong> {vuelo.numViajeros}
+                </p>
+                <p>
+                    <strong>Precio por pasajero:</strong> {vuelo.precio}€
+                </p>
+            </section>
+
+            <hr />
+
+            <section className="seccion-compra">
+                <h2>Datos del comprador</h2>
+                <FormularioCompra vuelo={vuelo} />
             </section>
         </main>
     );

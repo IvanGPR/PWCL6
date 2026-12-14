@@ -9,6 +9,8 @@ import Dni from "./apartadosFormularioCompra/dni";
 import Email from "./apartadosFormularioCompra/email";
 import NumCuenta from "./apartadosFormularioCompra/numeroCuenta";
 
+import { esquemaCompraVuelo } from "../esquemaRegistro/esquemaCompraVuelo";
+
 import Boton from "./boton";
 
 

@@ -7,10 +7,11 @@ import Nombre from "./apartadosFormularioCompra/nombre";
 import Apellidos from "./apartadosFormularioCompra/apellidos";
 import Dni from "./apartadosFormularioCompra/dni";
 
+import { esquemaMisVuelos } from "../esquemaRegistro/esquemaMisVuelos";
 import Boton from "./boton";
 
 
-export default function FormularioCompra(){
+export default function FFormularioBuscarMisVuelos(){
     const router = useRouter();
 
     const {
@@ -18,7 +19,7 @@ export default function FormularioCompra(){
         handleSubmit,
         formState: {errors}
     } = useForm({
-        resolver: zodResolver(esquemaMisVuelo),
+        resolver: zodResolver(esquemaMisVuelos),
         defaultValues: {
             nombre: "",
             apellidos: "",
@@ -39,7 +40,7 @@ export default function FormularioCompra(){
     return (
         <section className="formularioVuelos">
 
-            <h2>Completa la informacion para realizar la compra</h2>
+            <h2>Busca tus vuelos reservados</h2>
             <form onSubmit={handleSubmit(onSubmit)} noValidate>
 
                 <Nombre register={register} errors={errors}></Nombre>
