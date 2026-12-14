@@ -23,9 +23,9 @@ export default async function Vuelos({ searchParams }) {
                     <p>No se encontraron vuelos con esos criterios.</p>
                 ) : (
                     vuelos.map((vuelo) => (
-                        <article key={vuelo.numeroVuelo}>
+                        <article key={vuelo.id}>
                             <h2>
-                                Vuelo {vuelo.numeroVuelo}: {vuelo.origen} → {vuelo.destino}
+                                Vuelo {vuelo.id}: {vuelo.origen} → {vuelo.destino}
                             </h2>
 
                             <p>

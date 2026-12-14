@@ -1,8 +1,8 @@
-// Ejemplo de estructura en src/lib/misVuelos.js (o dentro de data.js)
+
 export const misVuelos = [
     {
         idReserva: 101,
-        vueloId: IB3402, 
+        vueloId: "IB3402", 
         nombre: "Laura",
         apellidos: "García Pérez",
         dni: "12345678A",
