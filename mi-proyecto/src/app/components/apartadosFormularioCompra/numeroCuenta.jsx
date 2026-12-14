@@ -1,0 +1,26 @@
+export default function NumCuenta({ register, errors }) {
+
+    return (
+        <>
+            <label htmlFor="numCuenta"> Numero de Cuenta </label>
+
+            <input
+                id="numCuenta"
+                type="numerical"
+                placeholder="¿Cuántos viajan?"
+                min={1}
+                {...register("numCuenta")}
+                aria-invalid={!!errors.numCuenta}
+                aria-describedby={
+                    errors.numCuenta ? "error-numCuenta" : undefined
+                }
+            />
+
+            {errors.numCuenta && (
+                <span id="error-numCuenta" role="alert">
+                    {errors.numCuenta.message}
+                </span>
+            )}
+        </>
+    );
+}

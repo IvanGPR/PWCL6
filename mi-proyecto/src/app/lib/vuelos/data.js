@@ -1,7 +1,6 @@
 export const vuelos = [
     {
-        id: 1,
-        numeroVuelo: "IB3402",
+        id: "IB3402",
         origen: "Madrid",
         destino: "París",
         ida: "2026-12-20",
@@ -15,8 +14,7 @@ export const vuelos = [
         precio: 145
     },
     {
-        id: 2,
-        numeroVuelo: "VY8014",
+        id: "VY8014",
         origen: "Madrid",
         destino: "París",
         ida: "2026-12-20",
@@ -30,8 +28,7 @@ export const vuelos = [
         precio: 89
     },
     {
-        id: 3,
-        numeroVuelo: "UX1091",
+        id: "UX1091",
         origen: "Barcelona",
         destino: "Roma",
         ida: "2026-12-22",
@@ -45,8 +42,7 @@ export const vuelos = [
         precio: 120
     },
     {
-        id: 4,
-        numeroVuelo: "FR5421",
+        id: "FR5421",
         origen: "Barcelona",
         destino: "Londres",
         ida: "2026-12-23",
@@ -60,8 +56,7 @@ export const vuelos = [
         precio: 54
     },
     {
-        id: 5,
-        numeroVuelo: "IB0512",
+        id: "IB0512",
         origen: "Valencia",
         destino: "Madrid",
         ida: "2026-12-21",
@@ -75,8 +70,7 @@ export const vuelos = [
         precio: 95
     },
     {
-        id: 6,
-        numeroVuelo: "RY2290",
+        id: "RY2290",
         origen: "Sevilla",
         destino: "Milán",
         ida: "2026-12-26",

@@ -2,7 +2,7 @@ export default function NumViajeros({ register, errors }) {
 
     return (
         <>
-            <label htmlFor="numViajeros"> NumViajeros </label>
+            <label htmlFor="numViajeros"> Numero de Viajeros </label>
 
             <input
                 id="numViajeros"
