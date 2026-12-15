@@ -3,15 +3,20 @@ import { notFound } from "next/navigation";
 import FormularioCompra from "../../components/formularioCompra";
 import ResumenVuelo from "../../components/resumenVuelo";
 
+    const baseUrl = process.env.APP_URL || "http://localhost:3000";
+
 export default async function DetalleVueloPage({ params, searchParams }) {
     const { id } = await params;
     const filtros = await searchParams;
 
     const numViajeros = Number(filtros.numViajeros) || 1;
 
-    const res = await fetch(`http://localhost:3000/api/vuelos/${id}`, {
-        cache: "no-store",
-    });
+    const res = await fetch(
+        `${baseUrl}/api/vuelos/${id}`,
+        {
+            cache: "no-store",
+        }
+    );
 
     if (res.status === 404) {
         notFound();
