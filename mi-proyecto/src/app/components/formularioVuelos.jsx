@@ -13,8 +13,6 @@ import { esquemaVuelo } from "../esquemaRegistro/esquemaVuelo";
 
 import Boton from "./boton";
 
-//import { obtenerVuelos} from "../api/vuelos/route";
-
 export default function FormularioVuelos(){
     const router = useRouter();
 

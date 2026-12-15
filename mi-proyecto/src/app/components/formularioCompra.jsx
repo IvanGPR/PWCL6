@@ -1,4 +1,6 @@
 "use client";
+
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
@@ -10,17 +12,18 @@ import Email from "./apartadosFormularioCompra/email";
 import NumCuenta from "./apartadosFormularioCompra/numeroCuenta";
 
 import { esquemaCompraVuelo } from "../esquemaRegistro/esquemaCompraVuelo";
-
 import Boton from "./boton";
 
-
-export default function FormularioCompra(){
+export default function FormularioCompra({ vuelo, numViajeros }) {
     const router = useRouter();
+
+    const [errorCompra, setErrorCompra] = useState("");
+    const [comprando, setComprando] = useState(false);
 
     const {
         register,
         handleSubmit,
-        formState: {errors}
+        formState: { errors },
     } = useForm({
         resolver: zodResolver(esquemaCompraVuelo),
         defaultValues: {
@@ -28,38 +31,78 @@ export default function FormularioCompra(){
             apellidos: "",
             dni: "",
             email: "",
-            numCuenta: ""
-        }
+            numCuenta: "",
+        },
     });
 
-    function onSubmit(data) {
-        const params = new URLSearchParams();
+    async function onSubmit(data) {
+        setErrorCompra("");
+        setComprando(true);
 
-        if (data.nombre) params.set("nombre", data.nombre);
-        if (data.apellidos) params.set("apellidos", data.apellidos);
-        if (data.dni) params.set("dni", data.dni);
-        if (data.email) params.set("email", data.email);
-        if (data.numCuenta) params.set("numeroCuenta", data.numCuenta);
+        try {
+            const respuesta = await fetch("/api/misVuelos", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                body: JSON.stringify({
+                    ...data,
+                    vueloId: vuelo.id,
+                    numViajeros,
+                }),
+            });
 
-        router.push(`/vuelos?${params.toString()}`);
+            const resultado = await respuesta.json();
+
+            if (!respuesta.ok) {
+                setErrorCompra(
+                    resultado.error || "No se ha podido realizar la reserva"
+                );
+                return;
+            }
+
+            router.push("/misVuelos");
+        } catch (error) {
+            setErrorCompra("No se ha podido conectar con el servidor");
+        } finally {
+            setComprando(false);
+        }
     }
 
     return (
         <section className="formularioVuelos">
+            <h2>Completa la información para realizar la compra</h2>
 
-            <h2>Completa la informacion para realizar la compra</h2>
+            <p>
+                <strong>Número de viajeros:</strong> {numViajeros}
+            </p>
+
+            <p>
+                <strong>Precio total:</strong>{" "}
+                {vuelo.precio * numViajeros} €
+            </p>
+
             <form onSubmit={handleSubmit(onSubmit)} noValidate>
+                <Nombre register={register} errors={errors} />
 
-                <Nombre register={register} errors={errors}></Nombre>
-                <Apellidos register={register} errors={errors}></Apellidos>
-                <Dni register={register} errors={errors}></Dni>
-                <Email register={register} errors={errors}></Email>
-                <NumCuenta register={register} errors={errors}></NumCuenta>
+                <Apellidos register={register} errors={errors} />
 
-                <Boton type="submit" texto="COMPLETAR COMPRA" />
+                <Dni register={register} errors={errors} />
+
+                <Email register={register} errors={errors} />
+
+                <NumCuenta register={register} errors={errors} />
+
+                {errorCompra && (
+                    <p role="alert">{errorCompra}</p>
+                )}
+
+                {comprando ? (
+                    <p>Procesando reserva...</p>
+                ) : (
+                    <Boton type="submit" texto="COMPLETAR COMPRA" />
+                )}
             </form>
         </section>
-
-
-    )
+    );
 }

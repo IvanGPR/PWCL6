@@ -1,0 +1,78 @@
+import { NextResponse } from "next/server";
+
+import { vuelos } from "@/app/lib/vuelos/data";
+import { misVuelos } from "@/app/lib/misVuelos/data";
+import { esquemaCompraVuelo } from "@/app/esquemaRegistro/esquemaCompraVuelo";
+
+export async function POST(request) {
+    try {
+        const body = await request.json();
+        const validacion = esquemaCompraVuelo.safeParse(body);
+
+        if (!validacion.success) {
+            return NextResponse.json(
+                { error: "Datos del comprador inválidos" },
+                { status: 400 }
+            );
+        }
+
+        const numViajeros = body.numViajeros;
+
+        if (
+            typeof numViajeros !== "number" ||
+            !Number.isInteger(numViajeros) ||
+            numViajeros < 1
+        ) {
+            return NextResponse.json(
+                { error: "El número de viajeros debe ser un entero mayor que 0" },
+                { status: 400 }
+            );
+        }
+
+        const vuelo = vuelos.find((v) => v.id === body.vueloId);
+
+        if (!vuelo) {
+            return NextResponse.json(
+                { error: "El vuelo seleccionado no existe" },
+                { status: 404 }
+            );
+        }
+
+        if (vuelo.numViajeros < numViajeros) {
+            return NextResponse.json(
+                { error: "No quedan suficientes plazas disponibles" },
+                { status: 400 }
+            );
+        }
+
+        const siguienteId = misVuelos.length > 0
+            ? Math.max(...misVuelos.map((reserva) => reserva.idReserva)) + 1
+            : 1;
+
+        const nuevaReserva = {
+            idReserva: siguienteId,
+            vueloId: vuelo.id,
+            ...validacion.data,
+            pasajeros: numViajeros,
+            precioTotal: vuelo.precio * numViajeros,
+            fechaCompra: new Date().toISOString(),
+        };
+
+        misVuelos.push(nuevaReserva);
+
+        vuelo.numViajeros -= numViajeros;
+
+        return NextResponse.json(
+            {
+                mensaje: "Reserva creada correctamente",
+                idReserva: nuevaReserva.idReserva,
+            },
+            { status: 201 }
+        );
+    } catch (error) {
+        return NextResponse.json(
+            { error: "Error interno al procesar la compra" },
+            { status: 500 }
+        );
+    }
+}

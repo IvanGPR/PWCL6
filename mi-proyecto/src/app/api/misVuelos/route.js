@@ -9,6 +9,10 @@ export async function GET(request) {
     const apellidos = searchParams.get("apellidos")?.toLowerCase() || "";
     const dni = searchParams.get("dni")?.toLowerCase() || "";
 
+    if (!nombre || !apellidos || !dni) {
+        return NextResponse.json([]);
+    }
+
     const reservasFiltradas = misVuelos.filter((reserva) => {
         const coincideNombre = !nombre || reserva.nombre.toLowerCase().includes(nombre);
         const coincideApellidos = !apellidos || reserva.apellidos.toLowerCase().includes(apellidos);
@@ -41,7 +45,20 @@ export async function POST(request) {
             );
         }
 
-        const vuelo = vuelos.find((v) => v.id === Number(body.vueloId));
+        const numViajeros = body.numViajeros;
+
+        if (
+            typeof numViajeros !== "number" ||
+            !Number.isInteger(numViajeros) ||
+            numViajeros < 1
+        ) {
+            return NextResponse.json(
+                { error: "El número de viajeros debe ser un entero mayor que 0" },
+                { status: 400 }
+            );
+        }
+
+        const vuelo = vuelos.find((v) => v.id === body.vueloId);
         if (!vuelo) {
             return NextResponse.json(
                 { error: "El vuelo seleccionado no existe" },
@@ -49,24 +66,24 @@ export async function POST(request) {
             );
         }
 
-        if (vuelo.numViajeros <= 0) {
+        if (vuelo.numViajeros <  numViajeros) {
             return NextResponse.json(
                 { error: "No quedan plazas disponibles en este vuelo" },
                 { status: 400 }
             );
         }
 
-        const siguienteId = misVuelos.length > 0 
-            ? misVuelos[misVuelos.length - 1].idReserva + 1 
+        const siguienteId = misVuelos.length > 0
+            ? Math.max(...misVuelos.map((reserva) => reserva.idReserva)) + 1
             : 1;
             
         const nuevaReserva = {
             idReserva: siguienteId,
             vueloId: vuelo.id,
             ...validacion.data,
-            pasajeros: vuelo.numViajeros,
-            precioTotal: vuelo.precio,
-            fechaCompra: Date.now(),
+            pasajeros: numViajeros,
+            precioTotal: vuelo.precio * numViajeros,
+            fechaCompra: new Date().toISOString(),
         };
 
 

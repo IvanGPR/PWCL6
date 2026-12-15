@@ -1,7 +1,7 @@
 "use client";
+
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter } from "next/navigation";
 
 import Nombre from "./apartadosFormularioCompra/nombre";
 import Apellidos from "./apartadosFormularioCompra/apellidos";
@@ -10,47 +10,41 @@ import Dni from "./apartadosFormularioCompra/dni";
 import { esquemaMisVuelos } from "../esquemaRegistro/esquemaMisVuelos";
 import Boton from "./boton";
 
-
-export default function FormularioBuscarMisVuelos(){
-    const router = useRouter();
-
+export default function FormularioBuscarMisVuelos({ onBuscar, buscando }) {
     const {
         register,
         handleSubmit,
-        formState: {errors}
+        formState: { errors },
     } = useForm({
         resolver: zodResolver(esquemaMisVuelos),
         defaultValues: {
             nombre: "",
             apellidos: "",
             dni: "",
-        }
+        },
     });
 
     function onSubmit(data) {
-        const params = new URLSearchParams();
-
-        if (data.nombre) params.set("nombre", data.nombre);
-        if (data.apellidos) params.set("apellidos", data.apellidos);
-        if (data.dni) params.set("dni", data.dni);
-
-        router.push(`/vuelos?${params.toString()}`);
+        onBuscar(data);
     }
 
     return (
         <section className="formularioVuelos">
-
             <h2>Busca tus vuelos reservados</h2>
+
             <form onSubmit={handleSubmit(onSubmit)} noValidate>
+                <Nombre register={register} errors={errors} />
 
-                <Nombre register={register} errors={errors}></Nombre>
-                <Apellidos register={register} errors={errors}></Apellidos>
-                <Dni register={register} errors={errors}></Dni>
+                <Apellidos register={register} errors={errors} />
 
-                <Boton type="submit" texto="BUSCAR VUELO" />
+                <Dni register={register} errors={errors} />
+
+                {buscando ? (
+                    <p>Buscando reservas...</p>
+                ) : (
+                    <Boton type="submit" texto="BUSCAR VUELO" />
+                )}
             </form>
         </section>
-
-
-    )
+    );
 }

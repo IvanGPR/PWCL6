@@ -1,24 +1,26 @@
-import {z} from "zod";
+import { z } from "zod";
 
 export const esquemaCompraVuelo = z.object({
-
-    nombre:z.string()
+    nombre: z.string()
+        .trim()
         .min(1, "El nombre es obligatorio"),
-    
-    apellidos:z.string()
-        .min(1, "Los apellidos son obligatorio"),
-    
-    dni:z.string()
-        .min(9, "Falta caracteres")
-        .max(9, "Sobran caracteres"),
-    
-    email:z.string()
-        .min(1, "El email es obligatorio"),
-    
-    numeroCuenta:z.number({
-        error: "Introduce un número de cuenta válido"
-    })
-        .int("El número de cuenta debe ser un número entero")
-        .min(1, "El número de cuenta debe ser mayor que 0"),
 
-    })
+    apellidos: z.string()
+        .trim()
+        .min(1, "Los apellidos son obligatorios"),
+
+    dni: z.string()
+        .trim()
+        .regex(
+            /^\d{8}[A-Za-z]$/,
+            "El DNI debe tener 8 números y una letra"
+        ),
+
+    email: z.string()
+        .trim()
+        .pipe(z.email("Introduce un email válido")),
+
+    numCuenta: z.string()
+        .trim()
+        .min(1, "El número de cuenta es obligatorio"),
+});

@@ -24,7 +24,7 @@ export async function GET(request) {
         const coincideDestino = !destino || vuelo.destino.toLowerCase().includes(destino);
         const coincideIda = !ida || vuelo.ida === ida;
         const coincideVuelta = !vuelta || vuelo.vuelta === vuelta;
-        const coincideViajeros = !numViajeros || Number(numViajeros) < Number(vuelo.numViajeros);
+        const coincideViajeros = !numViajeros || Number(numViajeros) <= Number(vuelo.numViajeros);
 
         return (
             coincideOrigen &&

@@ -1,6 +1,5 @@
-import Link from "next/link";
 import FormularioVuelos from "../components/formularioVuelos";
-import Boton from "../components/boton";
+import ListaVuelos from "../components/listaVuelos";
 
 export const metadata = { title: "Vuelos" };
 
@@ -11,45 +10,24 @@ export default async function Vuelos({ searchParams }) {
     const res = await fetch(`http://localhost:3000/api/vuelos?${query}`, {
         cache: "no-store",
     });
+
+    if (!res.ok) {
+        throw new Error("No se han podido obtener los vuelos");
+    }
+
     const vuelos = await res.json();
+    const numViajeros = filtros.numViajeros || "1";
 
     return (
         <main>
             <h1>Vuelos disponibles</h1>
+
             <FormularioVuelos />
 
-            <section>
-                {vuelos.length === 0 ? (
-                    <p>No se encontraron vuelos con esos criterios.</p>
-                ) : (
-                    vuelos.map((vuelo) => (
-                        <article key={vuelo.id}>
-                            <h2>
-                                Vuelo {vuelo.id}: {vuelo.origen} → {vuelo.destino}
-                            </h2>
-
-                            <p>
-                                <strong>Ida ({vuelo.ida}):</strong> {vuelo.horaSalidaIda} - {vuelo.horaLlegadaIda}
-                            </p>
-
-                            {vuelo.vuelta && (
-                                <p>
-                                    <strong>Vuelta ({vuelo.vuelta}):</strong> {vuelo.horaSalidaVuelta} - {vuelo.horaLlegadaVuelta}
-                                </p>
-                            )}
-
-                            <p>
-                                <strong>Equipaje:</strong> {vuelo.conMaleta ? "Incluye maleta" : "Solo equipaje de mano"} |{" "}
-                                <strong>Precio:</strong> {vuelo.precio}€
-                            </p>
-
-                            <Link href={`/vuelos/${vuelo.id}`}>
-                                <Boton texto="COMPRAR VUELO" />
-                            </Link>
-                        </article>
-                    ))
-                )}
-            </section>
+            <ListaVuelos
+                vuelos={vuelos}
+                numViajeros={numViajeros}
+            />
         </main>
     );
 }
