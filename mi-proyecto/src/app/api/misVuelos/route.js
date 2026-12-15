@@ -88,7 +88,7 @@ export async function POST(request) {
 
 
         misVuelos.push(nuevaReserva);
-        vuelo.numViajeros -= vuelo.numViajeros;
+        vuelo.numViajeros -= numViajeros;
 
         return NextResponse.json(nuevaReserva, { status: 201 });
     } catch (error) {

@@ -1,4 +1,4 @@
-export const vuelos = [
+export const vuelosIniciales = [
     {
         id: "IB3402",
         origen: "Madrid",
@@ -84,3 +84,7 @@ export const vuelos = [
         precio: 78
     }
 ];
+
+// Si todavia no existe el array en memoria, lo inicializamos
+// Si ya existe, conservamos las reservas que se hayan añadido
+export const vuelos = (globalThis.vuelos ??= vuelosIniciales);

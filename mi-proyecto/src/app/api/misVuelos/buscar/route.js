@@ -2,76 +2,61 @@ import { NextResponse } from "next/server";
 
 import { vuelos } from "@/app/lib/vuelos/data";
 import { misVuelos } from "@/app/lib/misVuelos/data";
-import { esquemaCompraVuelo } from "@/app/esquemaRegistro/esquemaCompraVuelo";
+import { esquemaMisVuelos } from "@/app/esquemaRegistro/esquemaMisVuelos";
 
 export async function POST(request) {
     try {
         const body = await request.json();
-        const validacion = esquemaCompraVuelo.safeParse(body);
+
+        const validacion = esquemaMisVuelos.safeParse(body);
 
         if (!validacion.success) {
             return NextResponse.json(
-                { error: "Datos del comprador inválidos" },
+                { error: "Introduce un nombre, apellidos y DNI válidos" },
                 { status: 400 }
             );
         }
 
-        const numViajeros = body.numViajeros;
+        const nombre = validacion.data.nombre.trim().toLowerCase();
+        const apellidos = validacion.data.apellidos.trim().toLowerCase();
+        const dni = validacion.data.dni.trim().toLowerCase();
 
-        if (
-            typeof numViajeros !== "number" ||
-            !Number.isInteger(numViajeros) ||
-            numViajeros < 1
-        ) {
-            return NextResponse.json(
-                { error: "El número de viajeros debe ser un entero mayor que 0" },
-                { status: 400 }
-            );
-        }
+        const reservasFiltradas = misVuelos.filter((reserva) => {
+            const coincideNombre =
+                reserva.nombre.trim().toLowerCase() === nombre;
 
-        const vuelo = vuelos.find((v) => v.id === body.vueloId);
+            const coincideApellidos =
+                reserva.apellidos.trim().toLowerCase() === apellidos;
 
-        if (!vuelo) {
-            return NextResponse.json(
-                { error: "El vuelo seleccionado no existe" },
-                { status: 404 }
-            );
-        }
+            const coincideDni =
+                reserva.dni.trim().toLowerCase() === dni;
 
-        if (vuelo.numViajeros < numViajeros) {
-            return NextResponse.json(
-                { error: "No quedan suficientes plazas disponibles" },
-                { status: 400 }
-            );
-        }
+            return coincideNombre && coincideApellidos && coincideDni;
+        });
 
-        const siguienteId = misVuelos.length > 0
-            ? Math.max(...misVuelos.map((reserva) => reserva.idReserva)) + 1
-            : 1;
+        const reservasCompletas = reservasFiltradas.map((reserva) => {
+            const vuelo = vuelos.find((v) => v.id === reserva.vueloId);
 
-        const nuevaReserva = {
-            idReserva: siguienteId,
-            vueloId: vuelo.id,
-            ...validacion.data,
-            pasajeros: numViajeros,
-            precioTotal: vuelo.precio * numViajeros,
-            fechaCompra: new Date().toISOString(),
-        };
+            return {
+                idReserva: reserva.idReserva,
+                vueloId: reserva.vueloId,
+                nombre: reserva.nombre,
+                apellidos: reserva.apellidos,
+                dni: reserva.dni,
+                email: reserva.email,
+                pasajeros: reserva.pasajeros,
+                precioTotal: reserva.precioTotal,
+                fechaCompra: reserva.fechaCompra,
+                vuelo: vuelo || null,
+            };
+        });
 
-        misVuelos.push(nuevaReserva);
-
-        vuelo.numViajeros -= numViajeros;
-
-        return NextResponse.json(
-            {
-                mensaje: "Reserva creada correctamente",
-                idReserva: nuevaReserva.idReserva,
-            },
-            { status: 201 }
-        );
+        return NextResponse.json(reservasCompletas);
     } catch (error) {
+        console.error("Error al buscar las reservas:", error);
+
         return NextResponse.json(
-            { error: "Error interno al procesar la compra" },
+            { error: "Error interno al buscar las reservas" },
             { status: 500 }
         );
     }
