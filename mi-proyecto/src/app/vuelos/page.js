@@ -19,8 +19,18 @@ export default async function Vuelos({ searchParams }) {
     const numViajeros = filtros.numViajeros || "1";
 
     return (
-        <main>
-            <h1>Vuelos disponibles</h1>
+ <main className="page-container inner-page">
+            <p className="eyebrow">
+                ENCUENTRA TU PRÓXIMA AVENTURA
+            </p>
+
+            <h1>
+                Vuelos <em>disponibles</em>
+            </h1>
+
+            <p className="page-intro">
+                Tu próximo destino está a un vuelo de distancia.
+            </p>
 
             <FormularioVuelos />
 

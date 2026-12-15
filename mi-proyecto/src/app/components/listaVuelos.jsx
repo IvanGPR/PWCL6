@@ -1,27 +1,37 @@
 import Link from "next/link";
-import Boton from "./boton";
 
 export default function ListaVuelos({ vuelos, numViajeros }) {
     if (vuelos.length === 0) {
-        return <p>No se encontraron vuelos con esos criterios.</p>;
+        return (
+            <p>
+                No se encontraron vuelos con esos criterios.
+            </p>
+        );
     }
 
     return (
-        <section>
+        <section className="flight-list">
             {vuelos.map((vuelo) => (
-                <article key={vuelo.id}>
+                <article
+                    className="flight-card"
+                    key={vuelo.id}
+                >
                     <h2>
                         Vuelo {vuelo.id}: {vuelo.origen} → {vuelo.destino}
                     </h2>
 
                     <p>
-                        <strong>Ida ({vuelo.ida}):</strong>{" "}
+                        <strong>
+                            Ida ({vuelo.ida}):
+                        </strong>{" "}
                         {vuelo.horaSalidaIda} - {vuelo.horaLlegadaIda}
                     </p>
 
                     {vuelo.vuelta && (
                         <p>
-                            <strong>Vuelta ({vuelo.vuelta}):</strong>{" "}
+                            <strong>
+                                Vuelta ({vuelo.vuelta}):
+                            </strong>{" "}
                             {vuelo.horaSalidaVuelta} - {vuelo.horaLlegadaVuelta}
                         </p>
                     )}
@@ -31,17 +41,20 @@ export default function ListaVuelos({ vuelos, numViajeros }) {
                         {vuelo.conMaleta
                             ? "Incluye maleta"
                             : "Solo equipaje de mano"}
-                        {" | "}
+                    </p>
+
+                    <p>
                         <strong>Precio por pasajero:</strong>{" "}
                         {vuelo.precio} €
                     </p>
 
                     <Link
+                        className="button-link"
                         href={`/vuelos/${vuelo.id}?numViajeros=${encodeURIComponent(
                             numViajeros
                         )}`}
                     >
-                        <Boton texto="COMPRAR VUELO" />
+                        Comprar vuelo
                     </Link>
                 </article>
             ))}

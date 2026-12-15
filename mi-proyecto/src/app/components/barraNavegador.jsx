@@ -1,28 +1,51 @@
-import Link from 'next/link'
-import Boton from './boton'
+import Link from "next/link";
 
 export default function BarraNavegador() {
-
-    const enlaces = [
-        { nombre: 'Inicio', destino: '/' },
-        { nombre: 'Vuelos', destino: '/vuelos' },
-        { nombre: 'Mis Vuelos', destino: '/misVuelos' },
-        { nombre: 'About', destino: '/about' }
-    ]
-
     return (
-        <header>
-            <nav>
-                <ul style={{ display: 'flex', flexDirection: 'line', listStyle: 'none', padding: 0 }}>
-                    {enlaces.map((enlace) => (
-                        <li key={enlace.destino}>
-                            <Link href={enlace.destino}>
-                                <Boton texto={enlace.nombre} />
-                            </Link>
-                        </li>
-                    ))}
-                </ul>
+        <header className="site-header">
+            <nav
+                className="nav-inner"
+                aria-label="Navegación principal"
+            >
+                <Link
+                    href="/"
+                    className="brand"
+                    aria-label="Sueña Volando, inicio"
+                >
+                    <span
+                        className="brand-mark"
+                        aria-hidden="true"
+                    >
+                        ✳
+                    </span>
+
+                    <span>
+                        sueña<span>volando</span>
+
+                        <small>
+                            VIAJES QUE INSPIRAN
+                        </small>
+                    </span>
+                </Link>
+
+                <div className="nav-links">
+                    <Link href="/">
+                        Inicio
+                    </Link>
+
+                    <Link href="/vuelos">
+                        Vuelos
+                    </Link>
+
+                    <Link href="/misVuelos">
+                        Mis vuelos
+                    </Link>
+
+                    <Link href="/about">
+                        About Us
+                    </Link>
+                </div>
             </nav>
         </header>
-    )
+    );
 }

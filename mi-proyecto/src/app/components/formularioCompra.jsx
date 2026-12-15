@@ -70,11 +70,14 @@ export default function FormularioCompra({ vuelo, numViajeros }) {
     }
 
     return (
-        <section className="formularioVuelos">
-            <h2>Completa la información para realizar la compra</h2>
+               <section className="formularioVuelos form-panel">
+            <h2>
+                Completa la información para realizar la compra
+            </h2>
 
             <p>
-                <strong>Número de viajeros:</strong> {numViajeros}
+                <strong>Número de viajeros:</strong>{" "}
+                {numViajeros}
             </p>
 
             <p>
@@ -83,24 +86,34 @@ export default function FormularioCompra({ vuelo, numViajeros }) {
             </p>
 
             <form onSubmit={handleSubmit(onSubmit)} noValidate>
-                <Nombre register={register} errors={errors} />
+                <div className="field">
+                    <Nombre register={register} errors={errors}/>
+                </div>
 
-                <Apellidos register={register} errors={errors} />
+                <div className="field">
+                    <Apellidos register={register} errors={errors}/>
+                </div>
 
-                <Dni register={register} errors={errors} />
+                <div className="field">
+                    <Dni register={register} errors={errors}/>
+                </div>
 
-                <Email register={register} errors={errors} />
+                <div className="field">
+                    <Email register={register} errors={errors}/>
+                </div>
 
-                <NumCuenta register={register} errors={errors} />
+                <div className="field">
+                    <NumCuenta register={register} errors={errors}/>
+                </div>
 
                 {errorCompra && (
-                    <p role="alert">{errorCompra}</p>
+                    <p role="alert"> {errorCompra}</p>
                 )}
 
                 {comprando ? (
-                    <p>Procesando reserva...</p>
+                    <p> Procesando reserva...</p>
                 ) : (
-                    <Boton type="submit" texto="COMPLETAR COMPRA" />
+                    <Boton type="submit" texto="COMPLETAR COMPRA"/>
                 )}
             </form>
         </section>

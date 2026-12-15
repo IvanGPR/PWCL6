@@ -1,26 +1,645 @@
 @import "tailwindcss";
 
+/* VARIABLES Y ESTILOS GENERALES */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    --azul-marino: #102b52;
+    --azul-oscuro: #0a1f3e;
+    --azul: #175ea8;
+    --azul-hover: #104b87;
+    --azul-claro: #edf5fd;
+
+    --amarillo: #ffd447;
+
+    --blanco: #ffffff;
+    --negro: #182537;
+    --gris: #64748b;
+    --gris-claro: #dce5ef;
+
+    --sombra: 0 12px 35px rgba(13, 43, 82, 0.1);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+    box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+    scroll-behavior: smooth;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    margin: 0;
+    background: var(--blanco);
+    color: var(--negro);
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h1,
+h2,
+h3 {
+    color: var(--azul-marino);
+}
+
+.site-content {
+    min-height: 75vh;
+}
+
+/*NAVEGADOR SUPERIOR*/
+
+.site-header {
+    width: 100%;
+    background: var(--azul);
+}
+
+.nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+
+    max-width: 1400px;
+    min-height: 90px;
+    margin: 0 auto;
+    padding: 18px 50px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--blanco);
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.brand-mark {
+    color: var(--amarillo);
+    font-size: 32px;
+}
+
+.brand > span:nth-child(2) > span {
+    font-weight: 400;
+}
+
+.brand small {
+    display: block;
+    margin-top: 6px;
+
+    color: #dcecff;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.nav-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 115px;
+    min-height: 45px;
+    padding: 11px 20px;
+
+    border: 2px solid var(--blanco);
+    border-radius: 8px;
+
+    background: var(--blanco);
+    color: var(--negro);
+
+    font-size: 15px;
+    font-weight: 700;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s,
+        transform 0.2s;
+}
+
+.nav-links a:hover {
+    background: var(--amarillo);
+    border-color: var(--amarillo);
+    transform: translateY(-2px);
+}
+
+/* PÁGINA DE INICIO */
+
+.home-page {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: calc(100vh - 90px);
+    padding: 80px 30px 110px;
+
+    background: var(--azul-marino);
+}
+
+.home-content {
+    width: 100%;
+    text-align: center;
+}
+
+.home-subtitle {
+    margin-bottom: 20px;
+
+    color: #c9def5;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+}
+
+.home-title {
+    margin-bottom: 18px;
+
+    color: var(--amarillo);
+    font-size: clamp(70px, 7vw, 110px);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1.05;
+}
+
+.home-description {
+    margin-bottom: 45px;
+
+    color: #e3effb;
+    font-size: 20px;
+    line-height: 1.6;
+}
+
+.home-search {
+    max-width: 1250px;
+    margin: 0 auto;
+    text-align: left;
+}
+
+/* CONTENEDORES DE LAS PÁGINAS */
+
+.page-container {
+    width: 100%;
+    max-width: 1250px;
+    margin: 0 auto;
+    padding-right: 30px;
+    padding-left: 30px;
+}
+
+.inner-page {
+    min-height: 75vh;
+    padding-top: 70px;
+    padding-bottom: 100px;
+}
+
+.inner-page h1 {
+    margin-bottom: 14px;
+
+    color: var(--azul-marino);
+    font-size: 52px;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.inner-page h1 em {
+    color: var(--azul);
+    font-style: normal;
+}
+
+.eyebrow {
+    margin-bottom: 15px;
+
+    color: var(--azul);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+}
+
+.page-intro {
+    margin-bottom: 40px;
+
+    color: var(--gris);
+    font-size: 18px;
+    line-height: 1.6;
+}
+
+/* FORMULARIOS*/
+
+.formularioVuelos {
+    padding: 38px 42px;
+
+    border: 1px solid var(--gris-claro);
+    border-radius: 16px;
+
+    background: var(--blanco);
+    box-shadow: var(--sombra);
+}
+
+.inner-page .search-form {
+    max-width: 1150px;
+    margin: 0 auto 60px;
+}
+
+.form-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+
+    margin-bottom: 30px;
+}
+
+.form-heading .eyebrow {
+    margin-bottom: 8px;
+}
+
+.form-heading h2 {
+    margin: 0;
+
+    color: var(--azul-marino);
+    font-size: 28px;
+    font-weight: 800;
+}
+
+.form-badge {
+    padding: 12px 16px;
+
+    border-radius: 8px;
+    background: var(--azul-claro);
+
+    color: var(--azul);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.search-form form {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: end;
+    gap: 24px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    min-width: 0;
+}
+
+.field label {
+    color: var(--azul-marino);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.field input {
+    width: 100%;
+    min-height: 56px;
+    padding: 0 15px;
+
+    border: 1px solid #c7d5e4;
+    border-radius: 8px;
+    outline: none;
+
+    background: var(--blanco);
+    color: var(--negro);
+    font-size: 16px;
+}
+
+.field input::placeholder {
+    color: #98a7b7;
+}
+
+.field input:focus {
+    border-color: var(--azul);
+    box-shadow: 0 0 0 3px rgba(23, 94, 168, 0.15);
+}
+
+[role="alert"] {
+    color: #b42318;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* BOTONES*/
+
+.search-submit button,
+.form-panel button,
+.button-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    min-height: 56px;
+    padding: 14px 24px;
+
+    border: 0;
+    border-radius: 8px;
+
+    background: var(--azul-marino);
+    color: var(--blanco);
+
+    font-size: 15px;
+    font-weight: 700;
+    text-align: center;
+
+    transition:
+        background 0.2s,
+        transform 0.2s;
+}
+
+.search-submit button {
+    width: 100%;
+    background: var(--azul);
+}
+
+.search-submit button:hover {
+    background: var(--azul-hover);
+    transform: translateY(-2px);
+}
+
+.form-panel button:hover,
+.button-link:hover {
+    background: var(--azul);
+    transform: translateY(-2px);
+}
+
+button:focus-visible,
+a:focus-visible {
+    outline: 3px solid var(--amarillo);
+    outline-offset: 3px;
+}
+
+/*  LISTADO DE VUELOS Y RESERVAS*/
+
+.flight-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
+
+    margin-top: 35px;
+}
+
+.flight-card,
+.resumen-vuelo {
+    padding: 35px;
+
+    border: 1px solid var(--gris-claro);
+    border-radius: 16px;
+
+    background: var(--blanco);
+    box-shadow: 0 8px 25px rgba(13, 43, 82, 0.07);
+}
+
+.flight-card h2,
+.resumen-vuelo h2 {
+    margin-bottom: 24px;
+
+    color: var(--azul-marino);
+    font-size: 27px;
+    font-weight: 800;
+    line-height: 1.25;
+}
+
+.flight-card h3 {
+    margin-top: 28px;
+    margin-bottom: 16px;
+
+    color: var(--azul-marino);
+    font-size: 20px;
+}
+
+.flight-card p,
+.resumen-vuelo p {
+    margin-bottom: 14px;
+
+    color: #53667c;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+.flight-card strong,
+.resumen-vuelo strong {
+    color: var(--azul-marino);
+}
+
+.flight-card .button-link {
+    margin-top: 18px;
+}
+
+/* RESUMEN Y COMPRA */
+
+.resumen-vuelo {
+    max-width: 1000px;
+    margin-top: 40px;
+    padding: 42px;
+}
+
+.resumen-vuelo h2 {
+    font-size: 34px;
+}
+
+.seccion-compra {
+    max-width: 1000px;
+    margin-top: 70px;
+    padding-top: 50px;
+
+    border-top: 2px solid var(--gris-claro);
+}
+
+.seccion-compra > h2 {
+    margin-bottom: 25px;
+
+    color: var(--azul-marino);
+    font-size: 34px;
+    font-weight: 800;
+}
+
+/* Formulario de compra y de Mis vuelos */
+
+.form-panel {
+    max-width: 1000px;
+    margin: 30px 0 0;
+    padding: 40px;
+}
+
+.form-panel h2 {
+    margin-bottom: 20px;
+
+    color: var(--azul-marino);
+    font-size: 24px;
+    line-height: 1.3;
+}
+
+.form-panel p {
+    margin-bottom: 14px;
+
+    color: #53667c;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.form-panel form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+    gap: 28px;
+
+    margin-top: 30px;
+}
+
+.form-panel button {
+    width: 100%;
+}
+
+.reservation-list {
+    margin-top: 50px;
+}
+
+/*ABOUT US */
+
+.about-page {
+    max-width: 1000px;
+    min-height: 75vh;
+    padding-top: 80px;
+    padding-bottom: 100px;
+
+    text-align: center;
+}
+
+.about-eyebrow {
+    margin-bottom: 14px;
+
+    color: var(--azul);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+}
+
+.about-page h1 {
+    margin-bottom: 18px;
+
+    color: var(--azul-marino);
+    font-size: 64px;
+    font-weight: 800;
+}
+
+.about-divider {
+    width: 75px;
+    height: 5px;
+    margin: 0 auto 50px;
+
+    border-radius: 4px;
+    background: var(--amarillo);
+}
+
+.about-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.about-content h2 {
+    margin-bottom: 25px;
+
+    color: var(--azul-marino);
+    font-size: 30px;
+}
+
+.about-content p {
+    margin-bottom: 22px;
+
+    color: #53667c;
+    font-size: 18px;
+    line-height: 1.85;
+}
+
+.about-highlight {
+    margin-top: 40px;
+    padding: 28px 35px;
+
+    border-left: 5px solid var(--amarillo);
+    border-radius: 8px;
+
+    background: var(--azul-claro);
+    color: var(--azul-marino);
+
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.about-button {
+    margin-top: 35px;
+}
+
+/* PIE DE PÁGINA */
+
+.site-footer {
+    background: var(--azul-oscuro);
+    color: #d4e4f4;
+}
+
+.footer-inner {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+
+    max-width: 1250px;
+    margin: 0 auto;
+    padding: 35px 30px;
+}
+
+.footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    color: var(--amarillo);
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.footer-brand span span {
+    font-weight: 400;
+}
+
+.footer-inner p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.footer-inner > span:last-child {
+    margin-left: auto;
+    color: #a9c2db;
+    font-size: 13px;
 }

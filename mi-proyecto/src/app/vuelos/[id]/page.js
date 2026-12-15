@@ -24,15 +24,25 @@ export default async function DetalleVueloPage({ params, searchParams }) {
     const vuelo = await res.json();
 
     return (
-        <main>
-            <h1>Reserva del vuelo {vuelo.id}</h1>
+         <main className="page-container inner-page">
+            <p className="eyebrow">
+                YA CASI ESTÁS EN CAMINO
+            </p>
+
+            <h1>
+                Reserva de tu <em>vuelo</em>
+            </h1>
+
+            <p className="page-intro">
+                Revisa los detalles del vuelo {vuelo.id} antes de comprar.
+            </p>
 
             <ResumenVuelo vuelo={vuelo} />
 
-            <hr />
-
             <section className="seccion-compra">
-                <h2>Datos del comprador</h2>
+                <h2>
+                    Datos del comprador
+                </h2>
 
                 <FormularioCompra
                     vuelo={vuelo}

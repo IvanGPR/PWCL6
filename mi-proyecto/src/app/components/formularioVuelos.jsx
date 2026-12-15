@@ -1,7 +1,6 @@
 "use client";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-//import {useMutation,useQueryClient} from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 
 import Origen from "./apartadosFormularioVuelos/origen";
@@ -44,21 +43,48 @@ export default function FormularioVuelos(){
     }
 
     return (
-        <section className="formularioVuelos">
+       <section className="formularioVuelos search-form">
+            <div className="form-heading">
+                <div>
+                    <p className="eyebrow">
+                        TU VIAJE COMIENZA AQUÍ
+                    </p>
 
-            <h2>Vuelos Baratos de Sueña Volando</h2>
-            <form onSubmit={handleSubmit(onSubmit)} noValidate>
+                    <h2>
+                        ¿A dónde quieres volar?
+                    </h2>
+                </div>
 
-                <Origen register={register} errors={errors}></Origen>
-                <Destino register={register} errors={errors}></Destino>
-                <Ida register={register} errors={errors}></Ida>
-                <Vuelta register={register} errors={errors}></Vuelta>
-                <NumViajeros register={register} errors={errors}></NumViajeros>
+                <span className="form-badge">
+                    Encuentra tu vuelo
+                </span>
+            </div>
 
-                <Boton type="submit" texto="BUSCAR VUELO" />
+            <form onSubmit={handleSubmit(onSubmit)} noValidate >
+                <div className="field">
+                    <Origen register={register} errors={errors}/>
+                </div>
+
+                <div className="field">
+                    <Destino register={register} errors={errors}/>
+                </div>
+
+                <div className="field">
+                    <Ida register={register} errors={errors}/>
+                </div>
+
+                <div className="field">
+                    <Vuelta register={register} errors={errors}/>
+                </div>
+
+                <div className="field">
+                    <NumViajeros register={register} errors={errors}/>
+                </div>
+
+                <div className="search-submit">
+                    <Boton type="submit" texto="Buscar vuelos"/>
+                </div>
             </form>
         </section>
-
-
     )
 }

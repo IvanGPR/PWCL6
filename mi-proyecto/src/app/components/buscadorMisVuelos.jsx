@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import FormularioBuscarMisVuelos from "./formularioMisVuelos";
+import FormularioBuscarMisVuelos from "./formularioBuscarMisVuelos";
 
 export default function BuscadorMisVuelos() {
     const [reservas, setReservas] = useState([]);
@@ -31,13 +31,16 @@ export default function BuscadorMisVuelos() {
                 setErrorBusqueda(
                     resultado.error || "No se ha podido realizar la búsqueda"
                 );
+
                 return;
             }
 
             setReservas(resultado);
             setBuscado(true);
         } catch (error) {
-            setErrorBusqueda("No se ha podido conectar con el servidor");
+            setErrorBusqueda(
+                "No se ha podido conectar con el servidor"
+            );
         } finally {
             setBuscando(false);
         }
@@ -51,17 +54,26 @@ export default function BuscadorMisVuelos() {
             />
 
             {errorBusqueda && (
-                <p role="alert">{errorBusqueda}</p>
+                <p role="alert">
+                    {errorBusqueda}
+                </p>
             )}
 
             {buscado && reservas.length === 0 && (
-                <p>No se encontraron reservas con esos datos.</p>
+                <p>
+                    No se encontraron reservas con esos datos.
+                </p>
             )}
 
-            <section>
+            <section className="flight-list reservation-list">
                 {reservas.map((reserva) => (
-                    <article key={reserva.idReserva}>
-                        <h2>Reserva #{reserva.idReserva}</h2>
+                    <article
+                        className="flight-card"
+                        key={reserva.idReserva}
+                    >
+                        <h2>
+                            Reserva #{reserva.idReserva}
+                        </h2>
 
                         <p>
                             <strong>Pasajero:</strong>{" "}
@@ -69,15 +81,18 @@ export default function BuscadorMisVuelos() {
                         </p>
 
                         <p>
-                            <strong>DNI:</strong> {reserva.dni}
+                            <strong>DNI:</strong>{" "}
+                            {reserva.dni}
                         </p>
 
                         <p>
-                            <strong>Email:</strong> {reserva.email}
+                            <strong>Email:</strong>{" "}
+                            {reserva.email}
                         </p>
 
                         <p>
-                            <strong>Viajeros:</strong> {reserva.pasajeros}
+                            <strong>Viajeros:</strong>{" "}
+                            {reserva.pasajeros}
                         </p>
 
                         <p>

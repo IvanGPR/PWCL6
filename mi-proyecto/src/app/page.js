@@ -1,14 +1,29 @@
 import FormularioVuelos from "./components/formularioVuelos";
 
-export const metadata = { title: "Sueña Volando" };
+export const metadata = {
+    title: "Inicio",
+};
 
 export default function Home() {
-  return (
-    <div className="flex flex-1 min-h-screen bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 items-center justify-center">
-        <a>Inicio</a>
-        <FormularioVuelos />
-      </main>
-    </div>
-  );
+    return (
+        <main className="home-page">
+            <section className="home-content">
+                <p className="home-subtitle">
+                    TU PRÓXIMA AVENTURA COMIENZA AQUÍ
+                </p>
+
+                <h1 className="home-title">
+                    Sueña Volando
+                </h1>
+
+                <p className="home-description">
+                    Encuentra tu próximo destino y comienza a planear tu viaje.
+                </p>
+
+                <div className="home-search">
+                    <FormularioVuelos />
+                </div>
+            </section>
+        </main>
+    );
 }
