@@ -24,3 +24,13 @@ export const esquemaCompraVuelo = z.object({
         .trim()
         .min(1, "El número de cuenta es obligatorio"),
 });
+
+export const esquemaDatosReserva = z.object({
+    vueloId: z.string()
+        .trim()
+        .min(1, "El identificador del vuelo es obligatorio"),
+
+    numViajeros: z.number()
+        .int("El número de viajeros debe ser entero")
+        .min(1, "Debe viajar al menos una persona"),
+});
