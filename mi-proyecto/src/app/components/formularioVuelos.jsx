@@ -10,7 +10,6 @@ import Vuelta from "./apartadosFormularioVuelos/vuelta";
 import NumViajeros from "./apartadosFormularioVuelos/numViajeros";
 import { esquemaVuelo } from "../esquemaRegistro/esquemaVuelo";
 
-import Boton from "./boton";
 
 export default function FormularioVuelos(){
     const router = useRouter();
@@ -82,7 +81,9 @@ export default function FormularioVuelos(){
                 </div>
 
                 <div className="search-submit">
-                    <Boton type="submit" texto="Buscar vuelos"/>
+                    <button type="submit">
+                        Buscar vuelos
+                    </button>
                 </div>
             </form>
         </section>

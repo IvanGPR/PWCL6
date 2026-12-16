@@ -12,7 +12,6 @@ import Email from "./apartadosFormularioCompra/email";
 import NumCuenta from "./apartadosFormularioCompra/numeroCuenta";
 
 import { esquemaCompraVuelo } from "../esquemaRegistro/esquemaCompraVuelo";
-import Boton from "./boton";
 
 export default function FormularioCompra({ vuelo, numViajeros }) {
     const router = useRouter();
@@ -113,7 +112,9 @@ export default function FormularioCompra({ vuelo, numViajeros }) {
                 {comprando ? (
                     <p> Procesando reserva...</p>
                 ) : (
-                    <Boton type="submit" texto="COMPLETAR COMPRA"/>
+                    <button type="submit">
+                        COMPLETAR COMPRA
+                    </button>
                 )}
             </form>
         </section>

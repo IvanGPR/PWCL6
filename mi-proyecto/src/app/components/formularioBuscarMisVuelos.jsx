@@ -8,7 +8,6 @@ import Apellidos from "./apartadosFormularioCompra/apellidos";
 import Dni from "./apartadosFormularioCompra/dni";
 
 import { esquemaMisVuelos } from "../esquemaRegistro/esquemaMisVuelos";
-import Boton from "./boton";
 
 export default function FormularioBuscarMisVuelos({ onBuscar, buscando }) {
     const {
@@ -64,10 +63,9 @@ export default function FormularioBuscarMisVuelos({ onBuscar, buscando }) {
                         Buscando reservas...
                     </p>
                 ) : (
-                    <Boton
-                        type="submit"
-                        texto="BUSCAR MIS VUELOS"
-                    />
+                    <button type="submit">
+                        BUSCAR MIS VUELOS
+                    </button>
                 )}
             </form>
         </section>
