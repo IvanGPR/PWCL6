@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { vuelos } from "@/app/lib/vuelos/data";
 import { misVuelos } from "@/app/lib/misVuelos/data";
-import {esquemaCompraVuelo,esquemaDatosReserva} from "@/app/esquemaRegistro/esquemaCompraVuelo";
+import { esquemaCompraVuelo } from "@/app/esquemaRegistro/esquemaCompraVuelo";
 
 export async function POST(request) {
     try {
@@ -22,19 +22,21 @@ export async function POST(request) {
                 { status: 400 }
             );
         }
-        
-        const validacionReserva = esquemaDatosReserva.safeParse(body);
 
-        if (!validacionReserva.success) {
+        const numViajeros = body.numViajeros;
+
+        if (
+            typeof numViajeros !== "number" ||
+            !Number.isInteger(numViajeros) ||
+            numViajeros < 1
+        ) {
             return NextResponse.json(
-                { error: "El vuelo y el número de viajeros deben ser válidos" },
+                { error: "El número de viajeros debe ser un entero mayor que 0" },
                 { status: 400 }
             );
         }
 
-        const { vueloId, numViajeros } = validacionReserva.data;
-
-        const vuelo = vuelos.find((v) => v.id === vueloId);
+        const vuelo = vuelos.find((v) => v.id === body.vueloId);
         if (!vuelo) {
             return NextResponse.json(
                 { error: "El vuelo seleccionado no existe" },

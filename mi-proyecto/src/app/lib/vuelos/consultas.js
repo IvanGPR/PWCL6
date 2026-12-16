@@ -1,5 +1,8 @@
 import { vuelos } from "./data";
-import { esquemaListaVuelos, esquemaRespuestaVuelo,} from "@/app/esquemaRegistro/esquemaVuelos";
+import {
+    esquemaListaVuelos,
+    esquemaRespuestaVuelo,
+} from "@/app/esquemaRegistro/esquemaVuelos";
 
 function texto(valor) {
     return typeof valor === "string" ? valor : "";
@@ -12,7 +15,7 @@ export function obtenerVuelos(filtros = {}) {
     const destino = texto(filtros.destino).toLowerCase();
     const ida = texto(filtros.ida);
     const vuelta = texto(filtros.vuelta);
-    const numViajeros = filtros.numViajeros;
+    const numViajeros = texto(filtros.numViajeros);
 
     return lista.filter((vuelo) => {
         const coincideOrigen =
