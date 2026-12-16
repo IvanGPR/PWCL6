@@ -1,25 +1,13 @@
-import FormularioVuelos from "../components/formularioVuelos";
-import ListaVuelos from "../components/listaVuelos";
+import FormularioVuelos from "@/app/components/formularioVuelos";
+import ListaVuelos from "@/app/components/listaVuelos";
+import { obtenerVuelos } from "@/app/lib/vuelos/consultas";
 
 export const metadata = { title: "Vuelos" };
-const baseUrl = process.env.APP_URL || "http://localhost:3000";
 
 export default async function Vuelos({ searchParams }) {
     const filtros = await searchParams;
-    const query = new URLSearchParams(filtros).toString();
 
-    const res = await fetch(
-        `${baseUrl}/api/vuelos?${query}`,
-        {
-            cache: "no-store",
-        }
-    );
-
-    if (!res.ok) {
-        throw new Error("No se han podido obtener los vuelos");
-    }
-
-    const vuelos = await res.json();
+    const vuelos = obtenerVuelos(filtros);
     const numViajeros = filtros.numViajeros || "1";
 
     return (

@@ -3,36 +3,6 @@ import { vuelos } from "@/app/lib/vuelos/data";
 import { misVuelos } from "@/app/lib/misVuelos/data";
 import { esquemaCompraVuelo } from "@/app/esquemaRegistro/esquemaCompraVuelo";
 
-export async function GET(request) {
-    const { searchParams } = request.nextUrl;
-    const nombre = searchParams.get("nombre")?.toLowerCase() || "";
-    const apellidos = searchParams.get("apellidos")?.toLowerCase() || "";
-    const dni = searchParams.get("dni")?.toLowerCase() || "";
-
-    if (!nombre || !apellidos || !dni) {
-        return NextResponse.json([]);
-    }
-
-    const reservasFiltradas = misVuelos.filter((reserva) => {
-        const coincideNombre = !nombre || reserva.nombre.toLowerCase().includes(nombre);
-        const coincideApellidos = !apellidos || reserva.apellidos.toLowerCase().includes(apellidos);
-        const coincideDni = !dni || reserva.dni.toLowerCase().includes(dni);
-
-        return coincideNombre && coincideApellidos && coincideDni;
-    });
-
-    const reservasCompletas = reservasFiltradas.map((reserva) => {
-        const vueloInfo = vuelos.find((v) => v.id === reserva.vueloId);
-        return {
-            ...reserva,
-            vuelo: vueloInfo || null,
-        };
-    });
-
-    return NextResponse.json(reservasCompletas);
-}
-
-
 export async function POST(request) {
     try {
         let body;

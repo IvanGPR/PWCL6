@@ -2,31 +2,24 @@ import { notFound } from "next/navigation";
 
 import FormularioCompra from "../../components/formularioCompra";
 import ResumenVuelo from "../../components/resumenVuelo";
+import { obtenerVueloPorId } from "@/app/lib/vuelos/consultas";
 
-    const baseUrl = process.env.APP_URL || "http://localhost:3000";
-
-export default async function DetalleVueloPage({ params, searchParams }) {
+export default async function DetalleVueloPage({params,searchParams}) {
     const { id } = await params;
     const filtros = await searchParams;
 
-    const numViajeros = Number(filtros.numViajeros) || 1;
+    const cantidad = Number(filtros.numViajeros);
 
-    const res = await fetch(
-        `${baseUrl}/api/vuelos/${id}`,
-        {
-            cache: "no-store",
-        }
-    );
+    const numViajeros =
+        Number.isInteger(cantidad) && cantidad > 0
+            ? cantidad
+            : 1;
 
-    if (res.status === 404) {
+    const vuelo = obtenerVueloPorId(id);
+
+    if (!vuelo) {
         notFound();
     }
-
-    if (!res.ok) {
-        throw new Error("No se ha podido obtener el vuelo");
-    }
-
-    const vuelo = await res.json();
 
     return (
          <main className="page-container inner-page">
@@ -56,4 +49,20 @@ export default async function DetalleVueloPage({ params, searchParams }) {
             </section>
         </main>
     );
+}
+
+export async function generateMetadata({ params }) {
+    const { id } = await params;
+    const vuelo = obtenerVueloPorId(id);
+
+    if (!vuelo) {
+        notFound();
+    }
+
+    return {
+        title: `${vuelo.origen} → ${vuelo.destino} · ${vuelo.id}`,
+        description:
+            `Consulta el vuelo de ${vuelo.origen} a ` +
+            `${vuelo.destino}, con salida el ${vuelo.ida}.`,
+    };
 }

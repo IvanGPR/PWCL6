@@ -3,14 +3,18 @@ import Link from "next/link";
 export default function VuelosLayout({ children }) {
     return (
         <>
-            <nav
-                className="page-container vuelos-nav"
-                aria-label="Navegación de vuelos"
-            >
-                <Link href="/vuelos">
-                    Ver todos los vuelos
-                </Link>
-            </nav>
+            <header className="page-container">
+
+                <nav
+                    className="vuelos-nav"
+                    aria-label="Navegación de vuelos"
+                >
+
+                    <Link href="/misVuelos">
+                        Consultar mis reservas
+                    </Link>
+                </nav>
+            </header>
 
             {children}
         </>
