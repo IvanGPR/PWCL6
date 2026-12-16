@@ -643,3 +643,18 @@ a:focus-visible {
     color: #a9c2db;
     font-size: 13px;
 }
+
+/* Navegación común de las páginas de vuelos */
+
+.vuelos-nav {
+    padding-top: 24px;
+}
+
+.vuelos-nav a {
+    color: var(--azul);
+    font-weight: 700;
+}
+
+.vuelos-nav a:hover {
+    text-decoration: underline;
+}

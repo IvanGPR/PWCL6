@@ -6,7 +6,15 @@ import { esquemaMisVuelos } from "@/app/esquemaRegistro/esquemaMisVuelos";
 
 export async function POST(request) {
     try {
-        const body = await request.json();
+        let body;
+        try {
+            body = await request.json();
+        } catch {
+            return NextResponse.json(
+                {error: "El cuerpo de la petición debe ser un JSON válido"},
+                {status: 400,}
+            );
+        }
 
         const validacion = esquemaMisVuelos.safeParse(body);
 
@@ -22,14 +30,9 @@ export async function POST(request) {
         const dni = validacion.data.dni.trim().toLowerCase();
 
         const reservasFiltradas = misVuelos.filter((reserva) => {
-            const coincideNombre =
-                reserva.nombre.trim().toLowerCase() === nombre;
-
-            const coincideApellidos =
-                reserva.apellidos.trim().toLowerCase() === apellidos;
-
-            const coincideDni =
-                reserva.dni.trim().toLowerCase() === dni;
+            const coincideNombre =reserva.nombre.trim().toLowerCase() === nombre;
+            const coincideApellidos = reserva.apellidos.trim().toLowerCase() === apellidos;
+            const coincideDni = reserva.dni.trim().toLowerCase() === dni;
 
             return coincideNombre && coincideApellidos && coincideDni;
         });

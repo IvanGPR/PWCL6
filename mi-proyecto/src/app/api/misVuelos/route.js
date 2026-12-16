@@ -35,12 +35,20 @@ export async function GET(request) {
 
 export async function POST(request) {
     try {
-        const body = await request.json();
+        let body;
+        try {
+            body = await request.json();
+        } catch {
+            return NextResponse.json(
+                {error: "El cuerpo de la petición debe ser un JSON válido"},
+                {status: 400,}
+            );
+        }
 
         const validacion = esquemaCompraVuelo.safeParse(body);
         if (!validacion.success) {
             return NextResponse.json(
-                { error: "Datos del comprador inválidos" },
+                { error: "Datos del comprador inválidos"},
                 { status: 400 }
             );
         }
@@ -69,7 +77,7 @@ export async function POST(request) {
         if (vuelo.numViajeros <  numViajeros) {
             return NextResponse.json(
                 { error: "No quedan plazas disponibles en este vuelo" },
-                { status: 400 }
+                { status: 409 }
             );
         }
 
@@ -91,6 +99,7 @@ export async function POST(request) {
         vuelo.numViajeros -= numViajeros;
 
         return NextResponse.json(nuevaReserva, { status: 201 });
+
     } catch (error) {
         return NextResponse.json(
             { error: "Error interno al procesar la compra" },
