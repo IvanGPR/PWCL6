@@ -9,6 +9,7 @@ obtener los vuelos y gestionar las reservas.
 
 La aplicación está disponible en:
 https://pwcl6-vercel.vercel.app
+(En Vercel serverless las reservas pueden perderse entre invocaciones, debido a que las modificaciones de los dataset se realizan unicamente en memoria)
 
 ## Cómo probarlo
 
